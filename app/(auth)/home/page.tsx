@@ -1,29 +1,14 @@
-'use client'
-
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, use } from "react";
+import JumpButton from "./JumpButton";
 
-function Home({ params }: {
-  params: Promise<{ z: string }>
+async function Home({ searchParams }: {
+  searchParams: Promise<{ type: string }>
 }) {
-  const router = useRouter();
-  console.log('[home] module render (client)');
-  const { z } = use(params);
-  console.log('zhcc####',z)
-  
-
-  useEffect(() => {
-    console.log('[home] mounted -> hydration OK');
-  }, []);
-
-  const jump = () => {
-    console.log('[home] button clicked');
-    router.push('/admin')
-  }
+  const { type } = await searchParams;
   return (
     <div>
-      <button onClick={jump}>我是home的内容</button>
+      <JumpButton />
+      <div>searchParams: { type }</div>
       <nav>
         <Link href="/admin">跳转 Admin</Link>
       </nav>

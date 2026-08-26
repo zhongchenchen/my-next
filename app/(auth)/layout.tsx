@@ -5,7 +5,7 @@ function AuthLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <div>我是auth的头{children}</div>
+  return <div>我是auth的layout{children}</div>
 }
 
 export default AuthLayout
